@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MH Engenharia e Meio Ambiente | Licenciamento, Regularização e Obras</title>
+  <meta name="description" content="MH Engenharia e Meio Ambiente: licenciamento ambiental, regularização de imóveis e obras, alvará de construção, AVCB, planos municipais de resíduos e saneamento, gestão de obras.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            mh: {
+              green: '#0D7377',
+              dark: '#1B262C',
+              light: '#F5F7FA',
+              accent: '#14FFEC',
+              blue: '#3282B8'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .hero-bg {
+      background: linear-gradient(135deg, rgba(13,115,119,0.92) 0%, rgba(27,38,44,0.88) 100%),
+                  url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: #0D7377;
+      margin-top: 12px;
+      border-radius: 2px;
+    }
+    .section-title.center::after { margin-left: auto; margin-right: auto; }
+    .service-card { transition: all 0.3s ease; }
+    .service-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background: #0D7377;
+      transition: width 0.3s;
+    }
+    .nav-link:hover::after { width: 100%; }
+  </style>
+</head>
+<body class="text-gray-700 antialiased">
+
+  <!-- Header -->
+  <header class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm transition-all" id="header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <a href="#" class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-mh-green rounded-lg flex items-center justify-center">
+            <span class="text-white font-bold text-xl">MH</span>
+          </div>
+          <div class="leading-tight">
+            <div class="font-bold text-mh-dark text-lg">MH Engenharia</div>
+            <div class="text-xs text-mh-green font-medium">Meio Ambiente</div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#inicio" class="nav-link text-gray-700 hover:text-mh-green font-medium transition">Início</a>
+          <a href="#sobre" class="nav-link text-gray-700 hover:text-mh-green font-medium transition">Sobre</a>
+          <a href="#servicos" class="nav-link text-gray-700 hover:text-mh-green font-medium transition">Serviços</a>
+          <a href="#projetos" class="nav-link text-gray-700 hover:text-mh-green font-medium transition">Projetos</a>
+          <a href="#contato" class="px-5 py-2.5 bg-mh-green text-white font-semibold rounded-lg hover:bg-teal-700 transition shadow-lg shadow-teal-900/20">Fale Conosco</a>
+        </nav>
+
+        <button id="mobile-menu-btn" class="md:hidden text-gray-700 focus:outline-none">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+      <div class="px-4 py-4 space-y-3">
+        <a href="#inicio" class="block py-2 text-gray-700 hover:text-mh-green font-medium">Início</a>
+        <a href="#sobre" class="block py-2 text-gray-700 hover:text-mh-green font-medium">Sobre</a>
+        <a href="#servicos" class="block py-2 text-gray-700 hover:text-mh-green font-medium">Serviços</a>
+        <a href="#projetos" class="block py-2 text-gray-700 hover:text-mh-green font-medium">Projetos</a>
+        <a href="#contato" class="block py-2 text-mh-green font-semibold">Fale Conosco</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="inicio" class="hero-bg min-h-screen flex items-center pt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="max-w-3xl">
+        <div class="inline-block px-4 py-2 bg-white/10 backdrop-blur rounded-full text-mh-accent text-sm font-semibold mb-6 border border-white/20">
+          Licenciamento · Regularização · Execução de Obras
+        </div>
+        <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight mb-6">
+          Do Licenciamento à Execução da Obra, com <span class="text-mh-accent">Excelência Técnica</span>
+        </h1>
+        <p class="text-lg md:text-xl text-gray-200 mb-8 leading-relaxed">
+          A MH Engenharia e Meio Ambiente reúne conhecimento técnico e sensibilidade ambiental para oferecer soluções integradas — conectando o rigor da engenharia à responsabilidade com o território. Acompanhamos projetos desde a análise do terreno até a regularização ambiental e a execução da obra, com atenção a cada particularidade do Maranhão e de outras regiões do Brasil.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="https://wa.me/5599982141006?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20com%20a%20MH%20Engenharia." target="_blank" class="px-8 py-4 bg-mh-accent text-mh-dark font-bold rounded-lg hover:bg-teal-300 transition text-center shadow-lg inline-flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Solicitar Orçamento
+          </a>
+          <a href="#servicos" class="px-8 py-4 bg-transparent border-2 border-white text-white font-bold rounded-lg hover:bg-white hover:text-mh-dark transition text-center">
+            Conhecer Serviços
+          </a>
+        </div>
+        <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6 text-white">
+          <div>
+            <div class="text-3xl font-bold text-mh-accent">+10</div>
+            <div class="text-sm opacity-90">Anos de experiência</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-mh-accent">+10.000</div>
+            <div class="text-sm opacity-90">Projetos entregues</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-mh-accent">+2.000</div>
+            <div class="text-sm opacity-90">Clientes atendidos</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-mh-accent">100%</div>
+            <div class="text-sm opacity-90">Foco em resultados</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre -->
+  <section id="sobre" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="section-title text-3xl md:text-4xl font-bold text-mh-dark mb-6">Sobre a MH Engenharia</h2>
+          <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+            A <strong>MH Engenharia e Meio Ambiente</strong> reúne conhecimento técnico e sensibilidade ambiental para oferecer soluções integradas — conectando o rigor da engenharia à responsabilidade com o território. Atuamos com foco em consultoria, licenciamento e regularização de áreas, acompanhando projetos desde a análise do terreno até a regularização ambiental, com atenção a cada particularidade do Maranhão e de outras regiões do Brasil.
+          </p>
+          <p class="text-gray-600 mb-6 leading-relaxed">
+            Nosso trabalho vai além da elaboração de documentos: somos parceiros estratégicos na viabilização de empreendimentos, atuando em licenciamento ambiental, regularização de imóveis, projetos de construção civil, execução de obras e segurança do trabalho. Garantimos conformidade legal, redução de riscos e agilidade em cada etapa.
+          </p>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-mh-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span class="text-gray-700">Equipe técnica multidisciplinar e habilitada</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-mh-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span class="text-gray-700">Atuação em projetos de médio e grande porte</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-mh-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span class="text-gray-700">Relacionamento próximo com órgãos ambientais e municipais</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-mh-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span class="text-gray-700">Conhecimento aprofundado das particularidades do Maranhão</span>
+            </li>
+          </ul>
+        </div>
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Obra e engenharia" class="rounded-2xl shadow-2xl w-full">
+          <div class="absolute -bottom-6 -left-6 bg-mh-green text-white p-6 rounded-xl shadow-xl hidden md:block">
+            <div class="text-4xl font-bold">+10</div>
+            <div class="text-sm opacity-90">anos de história</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Serviços -->
+  <section id="servicos" class="py-20 bg-mh-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="section-title center text-3xl md:text-4xl font-bold text-mh-dark mb-4">Áreas de Atuação</h2>
+        <p class="text-lg text-gray-600">Soluções completas para empresas, empreendimentos e propriedades que precisam de conformidade ambiental, regularização fundiária e execução de obras com segurança.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+          <div class="w-14 h-14 bg-teal-100 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-mh-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold text-mh-dark mb-3">Licenciamento Ambiental</h3>
+          <p class="text-gray-600">Acompanhamento completo junto aos órgãos ambientais, desde o enquadramento até a obtenção de LP, LI e LO para obras e empreendimentos.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+          <div class="w-14 h-14 bg-teal-100 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-mh-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold text-mh-dark mb-3">Regularização de Obras e Imóveis</h3>
+          <p class="text-gray-600">Alvará de construção, certidão de uso e ocupação do solo, regularização de obras, anistia urbanística, usucapião e compliance junto às prefeituras.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+          <div class="w-14 h-14 bg-teal-100 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-mh-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold text-mh-dark mb-3">Segurança Contra Incêndio</h3>
+          <p class="text-gray-600">AVCB e CLCB junto ao Corpo de Bombeiros, projetos de prevenção e combate a incêndio, laudos técnicos e adequações para edificações.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+          <div class="w-14 h-14 bg-teal-100 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-mh-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 7m0 13V7"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold text-mh-dark mb-3">Estudos Ambientais</h3>
+          <p class="text-gray-600">EIA/RIMA, RAS, RCA, EAS, EIV, EVA, estudo hidrogeológico e todos os relatórios técnicos exigidos para licenciamento.</p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+          <div class="w-14 h-14 bg-teal-100 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-mh-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold text-mh-dark mb-3">Estudos Hidrológicos e Topográficos</h3>
+          <p class="text-gray-600">Estudos de vazão de águas pluviais, levantamento de cotas e curvas de nível, mapeamento de áreas de alagamento, drenagem urbana e manejo de águas pluviais.</p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+          <div class="w-14 h-14 bg-teal-100 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-mh-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold text-mh-dark mb-3">Planos Municipais</h3>
+          <p class="text-gray-600">Plano Municipal de Gestão Integrada de Resíduos Sólidos (PMGIRS), Programa Municipal de Coleta Seletiva e Logística Reversa, e Plano Municipal de Saneamento Básico (PMSB).</p>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+          <div class="w-14 h-14 bg-teal-100 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-mh-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold text-mh-dark mb-3">Gestão Ambiental de Obras</h3>
+          <p class="text-gray-600">Execução de Programas Ambientais: PGA, PEA, PEAT, PCS, PCO, PCP, PRAD, PRAC e PCPE para obras de infraestrutura e construção civil.</p>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+          <div class="w-14 h-14 bg-teal-100 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-mh-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6 4h6"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold text-mh-dark mb-3">Avaliação de Patologias</h3>
+          <p class="text-gray-600">Diagnóstico técnico de falhas estruturais, infiltrações, fissuras e identificação de causas e soluções corretivas.</p>
+        </div>
+
+        <!-- Card 9 -->
+        <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+          <div class="w-14 h-14 bg-teal-100 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-mh-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold text-mh-dark mb-3">Gerenciamento e Execução de Obras</h3>
+          <p class="text-gray-600">Gestão integrada de cronograma, custos, qualidade, segurança e meio ambiente em empreendimentos de pequeno a grande porte.</p>
+        </div>
+
+        <!-- Card 10 -->
+        <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+          <div class="w-14 h-14 bg-teal-100 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-mh-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold text-mh-dark mb-3">Segurança do Trabalho</h3>
+          <p class="text-gray-600">LTCAT, PCMSO, PGR, laudos técnicos e programas de prevenção de acidentes e saúde ocupacional para obras e indústrias.</p>
+        </div>
+
+        <!-- Card 11 -->
+        <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+          <div class="w-14 h-14 bg-teal-100 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-mh-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold text-mh-dark mb-3">Recuperação de Áreas</h3>
+          <p class="text-gray-600">PRAD, PRAC e planos de recuperação de áreas degradadas e contaminadas, com execução e acompanhamento técnico.</p>
+        </div>
+
+        <!-- Card 12 -->
+        <div class="service-card bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+          <div class="w-14 h-14 bg-teal-100 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-mh-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold text-mh-dark mb-3">Manejo de Fauna</h3>
+          <p class="text-gray-600">Monitoramento, afugentamento, resgate e conservação da fauna em empreendimentos e áreas de intervenção.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diferenciais -->
+  <section class="py-20 bg-mh-green text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold mb-6">Por que escolher a MH?</h2>
+          <p class="text-lg text-teal-100 mb-8 leading-relaxed">
+            Entendemos que cada projeto é único. Por isso, combinamos conhecimento técnico, experiência prática e proximidade com o cliente para entregar resultados que superam expectativas.
+          </p>
+          <div class="space-y-6">
+            <div class="flex gap-4">
+              <div class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-mh-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg">Agilidade nos prazos</h4>
+                <p class="text-teal-100">Processos otimizados para reduzir o tempo de obtenção de licenças, alvarás e laudos.</p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <div class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-mh-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg">Segurança jurídica</h4>
+                <p class="text-teal-100">Conformidade com a legislação ambiental, urbanística e de segurança do trabalho.</p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <div class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-mh-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg">Equipe especializada</h4>
+                <p class="text-teal-100">Profissionais multidisciplinares com vivência em setores industriais, infraestrutura, construção civil e regularização.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white/10 backdrop-blur rounded-2xl p-8 border border-white/20">
+          <h3 class="text-2xl font-bold mb-6">Solicite uma proposta</h3>
+          <form action="https://formspree.io/f/SUA_FORM_ID_AQUI" method="POST" class="space-y-4">
+            <input type="text" name="nome" placeholder="Seu nome" required class="w-full px-4 py-3 rounded-lg bg-white/90 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-mh-accent">
+            <input type="email" name="email" placeholder="Seu e-mail" required class="w-full px-4 py-3 rounded-lg bg-white/90 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-mh-accent">
+            <input type="tel" name="telefone" placeholder="Seu telefone" class="w-full px-4 py-3 rounded-lg bg-white/90 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-mh-accent">
+            <textarea name="mensagem" placeholder="Conte-nos sobre seu projeto" rows="3" class="w-full px-4 py-3 rounded-lg bg-white/90 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-mh-accent"></textarea>
+            <input type="hidden" name="_subject" value="Nova mensagem do site MH Engenharia">
+            <button type="submit" class="w-full py-4 bg-mh-accent text-mh-dark font-bold rounded-lg hover:bg-teal-300 transition">Enviar Mensagem</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projetos -->
+  <section id="projetos" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="section-title center text-3xl md:text-4xl font-bold text-mh-dark mb-4">Projetos e Clientes</h2>
+        <p class="text-lg text-gray-600">Atuamos na consolidação de empreendimentos que buscam excelência em sustentabilidade, regularização e conformidade ambiental.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="group relative overflow-hidden rounded-2xl shadow-lg">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Infraestrutura" class="w-full h-64 object-cover group-hover:scale-110 transition duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-mh-dark/90 to-transparent flex items-end p-6">
+            <div>
+              <h4 class="text-white font-bold text-lg">Infraestrutura e Obras</h4>
+              <p class="text-gray-300 text-sm">Gestão ambiental e regularização em grandes obras</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="group relative overflow-hidden rounded-2xl shadow-lg">
+          <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Energia" class="w-full h-64 object-cover group-hover:scale-110 transition duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-mh-dark/90 to-transparent flex items-end p-6">
+            <div>
+              <h4 class="text-white font-bold text-lg">Setor de Energia</h4>
+              <p class="text-gray-300 text-sm">Limpeza e monitoramento de subestações</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="group relative overflow-hidden rounded-2xl shadow-lg">
+          <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Indústria" class="w-full h-64 object-cover group-hover:scale-110 transition duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-mh-dark/90 to-transparent flex items-end p-6">
+            <div>
+              <h4 class="text-white font-bold text-lg">Indústria e Logística</h4>
+              <p class="text-gray-300 text-sm">Licenciamento de terminais e fábricas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 bg-mh-light rounded-2xl p-8 md:p-12">
+        <div class="grid md:grid-cols-4 gap-8 text-center">
+          <div>
+            <div class="text-4xl font-bold text-mh-green mb-2">+2.000</div>
+            <div class="text-gray-600">Clientes atendidos</div>
+          </div>
+          <div>
+            <div class="text-4xl font-bold text-mh-green mb-2">+10.000</div>
+            <div class="text-gray-600">Projetos concluídos</div>
+          </div>
+          <div>
+            <div class="text-4xl font-bold text-mh-green mb-2">15+</div>
+            <div class="text-gray-600">Estados atendidos</div>
+          </div>
+          <div>
+            <div class="text-4xl font-bold text-mh-green mb-2">100%</div>
+            <div class="text-gray-600">Comprometimento</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato" class="py-20 bg-mh-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="section-title center text-3xl md:text-4xl font-bold text-mh-dark mb-4">Entre em Contato</h2>
+        <p class="text-lg text-gray-600">Tem um projeto, uma área para regularizar ou uma obra para executar? Fale com nossa equipe e receba uma proposta sob medida.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-12">
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+          <h3 class="text-2xl font-bold text-mh-dark mb-6">Envie sua mensagem</h3>
+          <form action="https://formspree.io/f/SUA_FORM_ID_AQUI" method="POST" class="space-y-5">
+            <div class="grid md:grid-cols-2 gap-5">
+              <input type="text" name="nome" placeholder="Nome" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-mh-green focus:ring-2 focus:ring-mh-green/20 outline-none transition">
+              <input type="email" name="email" placeholder="E-mail" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-mh-green focus:ring-2 focus:ring-mh-green/20 outline-none transition">
+            </div>
+            <input type="tel" name="telefone" placeholder="Telefone / WhatsApp" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-mh-green focus:ring-2 focus:ring-mh-green/20 outline-none transition">
+            <select name="servico" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-mh-green focus:ring-2 focus:ring-mh-green/20 outline-none transition text-gray-600">
+              <option value="">Selecione o serviço de interesse</option>
+              <option>Licenciamento Ambiental</option>
+              <option>Regularização de Obras e Imóveis</option>
+              <option>Segurança Contra Incêndio</option>
+              <option>Estudos Ambientais</option>
+              <option>Estudos Hidrológicos e Topográficos</option>
+              <option>Planos Municipais</option>
+              <option>Gestão Ambiental de Obras</option>
+              <option>Avaliação de Patologias</option>
+              <option>Gerenciamento e Execução de Obras</option>
+              <option>Segurança do Trabalho</option>
+              <option>Recuperação de Áreas</option>
+              <option>Manejo de Fauna</option>
+              <option>Outro</option>
+            </select>
+            <textarea name="mensagem" placeholder="Descreva sua demanda" rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-mh-green focus:ring-2 focus:ring-mh-green/20 outline-none transition"></textarea>
+            <input type="hidden" name="_subject" value="Nova mensagem do site MH Engenharia">
+            <button type="submit" class="w-full py-4 bg-mh-green text-white font-bold rounded-lg hover:bg-teal-700 transition shadow-lg shadow-teal-900/20">Solicitar Orçamento</button>
+          </form>
+        </div>
+
+        <div class="space-y-8">
+          <div>
+            <h3 class="text-2xl font-bold text-mh-dark mb-6">Onde estamos</h3>
+            <div class="space-y-4">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-mh-green/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <svg class="w-6 h-6 text-mh-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-mh-dark">Endereço</h4>
+                  <p class="text-gray-600">Imperatriz/MA</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-mh-green/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <svg class="w-6 h-6 text-mh-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-mh-dark">Telefone / WhatsApp</h4>
+                  <p class="text-gray-600"><a href="tel:+5599982141006" class="hover:text-mh-green hover:underline">(99) 98214-1006</a></p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-mh-green/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <svg class="w-6 h-6 text-mh-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-mh-dark">E-mail</h4>
+                  <p class="text-gray-600"><a href="mailto:flaviooliveiraa@hotmail.com" class="hover:text-mh-green hover:underline">flaviooliveiraa@hotmail.com</a></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-mh-green rounded-2xl p-8 text-white">
+            <h4 class="text-xl font-bold mb-3">Atendemos todo o Brasil</h4>
+            <p class="text-teal-100 mb-4">Com sede em Imperatriz/MA e equipe capacitada para deslocamento, atendemos projetos em qualquer região do país.</p>
+            <a href="https://wa.me/5599982141006" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-mh-green font-bold rounded-lg hover:bg-gray-100 transition">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              Falar no WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-mh-dark text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-mh-green rounded-lg flex items-center justify-center">
+              <span class="text-white font-bold text-xl">MH</span>
+            </div>
+            <div class="leading-tight">
+              <div class="font-bold text-white text-lg">MH Engenharia</div>
+              <div class="text-xs text-mh-accent font-medium">Meio Ambiente</div>
+            </div>
+          </div>
+          <p class="text-gray-400 max-w-md">
+          Soluções integradas em engenharia, meio ambiente, regularização de obras e imóveis, segurança do trabalho e gestão de obras. Transformamos conformidade legal em valor para o seu negócio.
+        </p>
+        </div>
+        <div>
+          <h4 class="font-bold text-lg mb-4">Links Rápidos</h4>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#inicio" class="hover:text-mh-accent transition">Início</a></li>
+            <li><a href="#sobre" class="hover:text-mh-accent transition">Sobre</a></li>
+            <li><a href="#servicos" class="hover:text-mh-accent transition">Serviços</a></li>
+            <li><a href="#projetos" class="hover:text-mh-accent transition">Projetos</a></li>
+            <li><a href="#contato" class="hover:text-mh-accent transition">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-lg mb-4">Contato</h4>
+          <ul class="space-y-2 text-gray-400">
+            <li>Imperatriz/MA</li>
+            <li><a href="tel:+5599982141006" class="hover:text-mh-accent transition">(99) 98214-1006</a></li>
+            <li><a href="mailto:flaviooliveiraa@hotmail.com" class="hover:text-mh-accent transition">flaviooliveiraa@hotmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-gray-500 text-sm">© 2026 MH Engenharia e Meio Ambiente. Todos os direitos reservados.</p>
+        <div class="flex gap-4">
+          <a href="https://br.linkedin.com/company/mh-engenharia-e-meio-ambiente" target="_blank" class="text-gray-400 hover:text-mh-accent transition">LinkedIn</a>
+          <a href="https://www.instagram.com/mhengenharia_meioambiente/" target="_blank" class="text-gray-400 hover:text-mh-accent transition">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante WhatsApp -->
+  <a href="https://wa.me/5599982141006?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20a%20MH%20Engenharia." target="_blank" class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-5 rounded-full shadow-2xl flex items-center gap-2 transition hover:scale-105">
+    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    Fale com a MH
+  </a>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        mobileMenu.classList.add('hidden');
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Header shadow on scroll
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('shadow-md');
+      } else {
+        header.classList.remove('shadow-md');
+      }
+    });
+  </script>
+</body>
+</html>
